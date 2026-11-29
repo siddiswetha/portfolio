@@ -203,6 +203,9 @@
   .cert-item .name{font-weight:700;color:var(--text)}
   .cert-item .by{color:var(--body);font-size:.92rem}
   .cert-item .date{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted)}
+  .cert-item .cert-link{font-size:.82rem;color:var(--accent-strong);text-decoration:none;font-weight:600}
+  .cert-item .cert-link:hover{text-decoration:underline}
+  .cert-item .cred-id{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted)}
 
   .contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:stretch}
   @media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
@@ -292,10 +295,10 @@
           <p>My network engineering background — <strong>firewall rules, ACL segmentation, zero-trust aligned to NIST</strong>, security audits, and architecture reviews — shapes how I build: least privilege by default, human approval before anything changes, and an audit trail for every decision.</p>
         </div>
         <div class="stats reveal" role="list" aria-label="Key numbers">
-          <div class="stat" role="listitem"><div class="num"><span data-count="21">0</span></div><div class="lbl">Public GitHub repositories</div></div>
+          <div class="stat" role="listitem"><div class="num"><span data-count="24">0</span></div><div class="lbl">Public GitHub repositories</div></div>
           <div class="stat" role="listitem"><div class="num"><span data-count="5">0</span>+</div><div class="lbl">Years of experience, 2018–2026</div></div>
           <div class="stat" role="listitem"><div class="num"><span data-count="2024" data-plain="1">0</span></div><div class="lbl">MS in Computer Science, Campbellsville University</div></div>
-          <div class="stat" role="listitem"><div class="num"><span data-count="2">0</span></div><div class="lbl">Anthropic certifications, earned June 2026</div></div>
+          <div class="stat" role="listitem"><div class="num"><span data-count="7">0</span></div><div class="lbl">Certifications on LinkedIn</div></div>
         </div>
       </div>
     </div>
@@ -369,39 +372,42 @@
         <article class="job reveal">
           <div class="job-top"><span class="co">Relic Solutions LLC</span><h3>Network Engineer</h3><span class="when">Oct 2025 – Present</span><span class="where">Elmont, NY · Hybrid</span></div>
           <ul>
-            <li>Python/Ansible automation of firmware updates, compliance checks, and inventory.</li>
-            <li>Enterprise WAN/LAN on Azure.</li>
-            <li>Firewall rules and ACL segmentation, zero-trust aligned to NIST.</li>
-            <li>Written architecture reviews.</li>
+            <li>Automated infrastructure tasks (firmware updates, compliance validation, hardware inventory) using Python tooling and Ansible playbooks, reducing repetitive manual effort.</li>
+            <li>Designed and maintained enterprise WAN/LAN infrastructure across multi-region deployments on Azure, including VNETs, VPN Gateways, and ExpressRoute.</li>
+            <li>Implemented firewall rules, ACL segmentation, and zero-trust access policies aligned with NIST standards.</li>
+            <li>Led technical architecture reviews and documented delivery approaches, presenting outcomes to stakeholders.</li>
           </ul>
         </article>
         <article class="job reveal">
           <div class="job-top"><span class="co">NWN Carousel</span><h3>Network Infrastructure Engineer</h3><span class="when">Jan 2025 – Jun 2025</span><span class="where">Orange, CT</span></div>
           <ul>
-            <li>Python/Bash/Terraform/Ansible automation with GitHub Actions CI/CD.</li>
-            <li>Cisco routing and switching, VLAN, QoS, IPsec/SSL VPN.</li>
-            <li>Security audits.</li>
+            <li>Built automation with Python, Bash, Terraform, and Ansible, and integrated CI/CD pipelines with GitHub Actions.</li>
+            <li>Managed enterprise wired and wireless networks (Cisco routing and switching, VLAN segmentation, QoS optimization).</li>
+            <li>Implemented IPsec/SSL VPN connectivity for multi-site communications and conducted security audits and firewall rule reviews.</li>
           </ul>
         </article>
         <article class="job reveal">
           <div class="job-top"><span class="co">InStyle</span><h3>System Engineer</h3><span class="when">Jun 2024 – Dec 2024</span><span class="where">Houston, TX</span></div>
           <ul>
-            <li>PowerShell/Ansible/Terraform/Jenkins across Windows and Linux servers.</li>
-            <li>Splunk and ServiceNow monitoring with root-cause analysis.</li>
+            <li>Automated provisioning and monitoring tasks with PowerShell, Ansible, Terraform, and Jenkins pipelines.</li>
+            <li>Administered Windows and Linux servers, virtualization, and cloud platforms, ensuring high availability of enterprise systems.</li>
+            <li>Monitored system health with Splunk and ServiceNow, performing structured troubleshooting and root-cause analysis.</li>
           </ul>
         </article>
         <article class="job reveal">
           <div class="job-top"><span class="co">Cognizant</span><h3>Data Scientist</h3><span class="when">Dec 2019 – Apr 2022</span><span class="where">Hyderabad, India</span></div>
           <ul>
-            <li>End-to-end ML with Scikit-learn — classification, regression, and clustering.</li>
-            <li>Statistical evaluation, Python/SQL, AWS/Azure, and dashboards.</li>
+            <li>Built end-to-end machine learning and analytics solutions: data preparation, exploratory analysis, feature engineering, and model building with Scikit-learn.</li>
+            <li>Applied classification, regression, and clustering techniques and evaluated models with statistical rigor against business objectives.</li>
+            <li>Worked with Python, SQL, statistics and probability, linear algebra, and data visualization on AWS and Azure.</li>
+            <li>Translated results into dashboards, performance reports, and stakeholder-ready narratives, informing data-driven decisions for delivery teams.</li>
           </ul>
         </article>
         <article class="job reveal">
           <div class="job-top"><span class="co">Accenture</span><h3>Associate Engineer</h3><span class="when">Jun 2018 – Mar 2019</span><span class="where">Hyderabad, India</span></div>
           <ul>
-            <li>Python, MySQL, Linux/Unix, and AWS.</li>
-            <li>API integration and test-driven development.</li>
+            <li>Contributed to design, development, and testing of engineering solutions using Python, MySQL, Linux/Unix, and AWS.</li>
+            <li>Performed technical analysis, debugging, and API integration within Agile teams using test-driven development.</li>
           </ul>
         </article>
       </div>
@@ -423,6 +429,32 @@
         <button class="filter-btn" data-filter="data" aria-pressed="false">Data Pipelines</button>
       </div>
       <div class="proj-grid" id="projGrid">
+
+        <article class="proj reveal" data-cat="data ml">
+          <div class="proj-top"><h3>ABacus — Hypothesis-Driven Experimentation Analytics</h3><span class="badge">NEW</span></div>
+          <div class="metrics"><div class="m-title">Measured results</div><ul>
+            <li>Conversion lift <b>+1.53pp</b> — B <b>3.72%</b> vs A <b>2.18%</b>, 95% CI [+1.01, +2.06]pp, <b>p = 9.3e-09</b></li>
+            <li>Revenue per user <b>+$0.58</b> ($1.99 vs $1.40, p = 0.0037) · logit purchase OR <b>1.7241</b></li>
+            <li>SRM check <b>p = 0.3116 (PASS)</b> · time-to-checkout <b>−86.4s</b></li>
+            <li><b>22</b> tests pass</li>
+          </ul></div>
+          <p>One-page checkout (B) vs multi-step checkout (A) on 16,000 synthetic users, solved as a structured hypothesis tree (H1–H5): SQL ETL into SQLite marts, SRM and power analysis, CUPED, OLS and logistic regression, Tableau extracts and spec and LookML, with a SHIP decision and clean guardrails. Synthetic data only; Python is the stats package actually run.</p>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">ETL</span><span class="tag">A/B Testing</span><span class="tag">Hypothesis Testing</span><span class="tag">Regression</span><span class="tag">Tableau</span><span class="tag">Looker</span><span class="tag">Python</span><span class="tag">statsmodels</span></div>
+          <a class="proj-link" href="https://github.com/siddiswetha/abacus-experimentation-analytics" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+
+        <article class="proj reveal" data-cat="ml agents">
+          <div class="proj-top"><h3>Graph-RAG Knowledge Platform</h3><span class="badge">NEW</span></div>
+          <div class="metrics"><div class="m-title">Measured results</div><ul>
+            <li>GraphSAGE accuracy <b>0.9667</b> · macro F1 <b>0.9665</b> on 120 held-out</li>
+            <li>GAT / Graph Transformer accuracy <b>0.9583</b> each</li>
+            <li>LoRA token F1 <b>0.2246 &rarr; 0.3278</b> on 12 held-out Q&amp;A pairs</li>
+            <li><b>9</b> tests pass</li>
+          </ul></div>
+          <p>One synthetic-data project combining a heterogeneous knowledge graph (600 nodes, 1,610 typed edges), GraphSAGE, GAT and a Graph Transformer in pure PyTorch, TF-IDF RAG with a LoRA fine-tuned distilgpt2, XGBoost served as a local FastAPI demo, and LangGraph retriever / evaluator / writer agents with a human-approval gate. Azure ML and Databricks job configs are ready-to-submit configs, not cloud runs, and the arXiv-style research report is a draft, not published.</p>
+          <div class="tags"><span class="tag">Graph ML</span><span class="tag">GraphSAGE</span><span class="tag">GAT</span><span class="tag">Graph Transformer</span><span class="tag">RAG</span><span class="tag">LoRA</span><span class="tag">LangGraph</span><span class="tag">XGBoost</span><span class="tag">Azure ML</span><span class="tag">Databricks</span></div>
+          <a class="proj-link" href="https://github.com/siddiswetha/graph-rag-knowledge-platform" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
 
         <article class="proj reveal" data-cat="agents network">
           <div class="proj-top"><h3>Firewall Audit Agent</h3><span class="badge">NEW</span></div>
@@ -518,7 +550,7 @@
 
       <div class="gallery-head reveal">
         <h3>All GitHub Projects</h3>
-        <p><strong style="color:var(--text)">21 public repos — 16 Python, 5 docs-only.</strong> The complete public body of work, featured projects included. All project data is synthetic. Filter by tag:</p>
+        <p><strong style="color:var(--text)">25 public repos — 20 Python, 5 docs-only.</strong> The complete public body of work, featured projects included. All project data is synthetic. Filter by tag:</p>
       </div>
       <div class="filters reveal" role="group" aria-label="Filter all GitHub projects by tag" style="margin-top:1.3rem">
         <button class="filter-btn gfilter" data-gfilter="all" aria-pressed="true">All</button>
@@ -584,6 +616,24 @@
           <p>NEW — LangGraph agent auditing firewall/ACL rules against NIST guidance via Chroma embeddings, human approval gate, FastAPI.</p>
           <div class="rmetric">Retrieval recall@5 0.875 · LoRA accuracy 0.9333, macro F1 0.9330 on 60 held-out · 20 tests pass</div>
           <div class="rtags"><span class="rtag">GenAI</span><span class="rtag">Network</span></div>
+        </article>
+        <article class="repo reveal" data-gcat="classical lifecycle">
+          <a class="rname" href="https://github.com/siddiswetha/clinical-genomic-risk-predictor" target="_blank" rel="noopener">clinical-genomic-risk-predictor</a>
+          <p>NEW — Diabetes-risk prediction from clinical + genomic features: scikit-learn baselines, a TensorFlow Keras MLP, regression, clustering, and a pharmacogenomic ablation, served with FastAPI. Synthetic data only.</p>
+          <div class="rmetric">Best held-out ROC-AUC 0.725 · Keras MLP 0.708 · genomic features add +0.035 over clinical-only</div>
+          <div class="rtags"><span class="rtag">Classical ML</span><span class="rtag">ML Lifecycle</span></div>
+        </article>
+        <article class="repo reveal" data-gcat="genai classical">
+          <a class="rname" href="https://github.com/siddiswetha/graph-rag-knowledge-platform" target="_blank" rel="noopener">graph-rag-knowledge-platform</a>
+          <p>NEW — Heterogeneous knowledge graph + GraphSAGE / GAT / Graph Transformer, RAG with LoRA fine-tuned distilgpt2, XGBoost local FastAPI demo, LangGraph agents, Azure ML + Databricks configs, research report (draft, unpublished). Synthetic data only.</p>
+          <div class="rmetric">GraphSAGE accuracy 0.9667 · LoRA token F1 0.2246 &rarr; 0.3278 · 9 tests pass</div>
+          <div class="rtags"><span class="rtag">GenAI</span><span class="rtag">Classical ML</span></div>
+        </article>
+        <article class="repo reveal" data-gcat="evaluation classical">
+          <a class="rname" href="https://github.com/siddiswetha/abacus-experimentation-analytics" target="_blank" rel="noopener">abacus-experimentation-analytics</a>
+          <p>NEW — SQL ETL, A/B testing and statistical analysis on 16,000 synthetic users: one-page vs multi-step checkout, hypothesis tree H1–H5, SRM / power / CUPED, OLS and logistic regression, Tableau extracts and LookML. Synthetic data only.</p>
+          <div class="rmetric">Conversion lift +1.53pp (2.18% vs 3.72%, p = 9.3e-09) · logit OR 1.7241 · 22 tests pass</div>
+          <div class="rtags"><span class="rtag">Evaluation</span><span class="rtag">Classical ML</span></div>
         </article>
         <article class="repo reveal" data-gcat="network">
           <a class="rname" href="https://github.com/siddiswetha/network-incident-analytics" target="_blank" rel="noopener">network-incident-analytics</a>
@@ -674,11 +724,31 @@
           <h3>Certifications</h3>
           <div class="cert-item">
             <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/></svg></span>
-            <div><div class="name">Claude 101</div><div class="by">Anthropic</div><div class="date">June 2026</div></div>
+            <div><div class="name">NASA Open Science Essentials</div><div class="by">NASA — National Aeronautics and Space Administration</div><div class="date">November 2026</div><div><a class="cert-link" href="https://www.credly.com/badges/894ecd0f-ca77-4aa1-85d9-379b37a22f71/public_url" target="_blank" rel="noopener">View credential</a> <span class="cred-id">· 894ecd0f-ca77-4aa1-85d9-379b37a22f71</span></div></div>
           </div>
           <div class="cert-item">
             <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/></svg></span>
-            <div><div class="name">AI Fluency Framework &amp; Foundations</div><div class="by">Anthropic</div><div class="date">June 2026</div></div>
+            <div><div class="name">NASA Open Science 101</div><div class="by">NASA — National Aeronautics and Space Administration</div><div class="date">November 2026</div><div><a class="cert-link" href="https://www.credly.com/badges/4d093f74-0c51-4f00-bc50-194dc5be0804/public_url" target="_blank" rel="noopener">View credential</a> <span class="cred-id">· 4d093f74-0c51-4f00-bc50-194dc5be0804</span></div></div>
+          </div>
+          <div class="cert-item">
+            <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/></svg></span>
+            <div><div class="name">Claude 101</div><div class="by">Anthropic</div><div class="date">June 2026</div><div><a class="cert-link" href="https://verify.skilljar.com/c/kbmuqrydzzo8" target="_blank" rel="noopener">View credential</a> <span class="cred-id">· kbmuqrydzzo8</span></div></div>
+          </div>
+          <div class="cert-item">
+            <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/></svg></span>
+            <div><div class="name">AI Fluency Framework &amp; Foundations</div><div class="by">Anthropic</div><div class="date">June 2026</div><div><a class="cert-link" href="https://verify.skilljar.com/c/vpzncm6hafdv" target="_blank" rel="noopener">View credential</a> <span class="cred-id">· vpzncm6hafdv</span></div></div>
+          </div>
+          <div class="cert-item">
+            <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/></svg></span>
+            <div><div class="name">ISC2 Certified Information Systems Security Professional (CISSP) (2024) Cert Prep</div><div class="by">LinkedIn</div><div class="date">October 2024</div><div><a class="cert-link" href="https://www.linkedin.com/learning/certificates/1c22c2ab76a846375aba6715b0b4e7d23765caabd59de18ddeb95522d34a8973/" target="_blank" rel="noopener">View credential</a></div></div>
+          </div>
+          <div class="cert-item">
+            <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/></svg></span>
+            <div><div class="name">Cisco CCNP ENARSI v1.1 (300-410) Cert Prep: 1 Layer 3 Technologies</div><div class="by">LinkedIn</div><div class="date">October 2024</div><div><a class="cert-link" href="https://www.linkedin.com/learning/certificates/470811bd143be63f0ade2ff12706258da5800f5f14dd5bd3e1f69c719ec06c1c/" target="_blank" rel="noopener">View credential</a></div></div>
+          </div>
+          <div class="cert-item">
+            <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8"/></svg></span>
+            <div><div class="name">Cisco Certified Network Associate (CCNA) (200-301) Certification Exam</div><div class="by">LinkedIn</div><div class="date">September 2024</div><div><a class="cert-link" href="https://www.linkedin.com/learning/certificates/48d33ecf0437bb7a37aa2d2a1e3f19c0a0af4d4379c8b533a712c6d8e98ae983/" target="_blank" rel="noopener">View credential</a></div></div>
           </div>
         </div>
       </div>
@@ -716,19 +786,6 @@
               <span><span class="k">Location</span><br /><span class="v">Cleveland, Ohio, USA</span></span>
             </div>
           </div>
-        </div>
-        <div class="contact-card avail reveal">
-          <h3>Availability</h3>
-          <p>I'm currently in the US on <strong>STEM OPT, ending April 2027</strong>, and plan to return to India.</p>
-          <ul>
-            <li>Available to <strong>start remotely now</strong></li>
-            <li>Able to <strong>relocate by May 2027</strong></li>
-            <li><strong>No sponsorship needed</strong> for work in India</li>
-          </ul>
-          <p style="margin-top:1rem">If you're hiring for AI/ML engineering, LLM evaluation, or work where AI meets network security, I'd like to hear from you.</p>
-          <a class="btn btn-primary" href="mailto:venkata.s.swetha@gmail.com" style="margin-top:.4rem">Email me
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
         </div>
       </div>
     </div>
