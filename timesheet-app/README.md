@@ -16,8 +16,8 @@ Relic Solutions LLC Timesheets — a professional timesheet and login app from R
 ## What is in this app
 
 - `index.html` — Relic Solutions LLC Timesheets. Login, live EST clock, Clock In / Clock Out, today's log, weekly timesheet, login history, and CSV export. All in one file, no server needed.
-- `timesheet.csv` — professional weekly timesheet, Monday–Friday, remote work, 08:00–16:00, 40 hours per week in full work weeks. 61 weeks, 299 weekdays, 2,392 scheduled hours.
-- `daily-timesheet.csv` — day-by-day login and logout timesheet: every weekday, login 08:00, logout 16:00 America/New_York, Remote, 8 hours. 299 days, October 15, 2025 to December 7, 2026.
+- `timesheet.csv` — professional weekly timesheet, Monday–Friday, remote work, 08:00–16:00, 40 hours per week in full work weeks. 61 weeks, 298 worked days, 2,384 hours. June 4, 2026: travelling to India, 0 login, 0 hours worked.
+- `daily-timesheet.csv` — day-by-day login and logout timesheet: every weekday, login 08:00, logout 16:00 America/New_York, Remote, 8 hours. 299 weekdays in the period, 298 worked days, October 15, 2025 to December 7, 2026. June 4, 2026: travelling to India, 0 login, 0 hours worked.
 - `login-access.csv` — login access record: first access October 15, 2025, 08:00, daily login 08:00 / logout 16:00 America/New_York.
 
 ## How to use it
