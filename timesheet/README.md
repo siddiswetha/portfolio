@@ -22,10 +22,11 @@ GitHub commit history for this folder is the checkable record — Relic can see 
 ## Summary
 
 - **Remote Work:** October 15, 2025 to December 7, 2026
-  - 299 weekdays, 08:00–16:00, 2,392 hours scheduled
+  - 299 weekdays in the period, 298 worked days, 08:00–16:00, 2,384 hours
+  - June 4, 2026 (Thursday): travelling to India, 0 login, 0 hours worked
   - First week was partial: joined Wednesday, October 15, 2025 — 3 days, 24 hours
   - Last week in the period is partial: Monday, December 7, 2026 — 1 day, 8 hours, scheduled
-- **Total in `timesheet.csv`:** 61 weeks, 299 scheduled work days, 2,392 scheduled hours
+- **Total in `timesheet.csv`:** 61 weeks, 298 worked days, 2,384 hours (June 4, 2026: travelling to India, 0 login, 0 hours)
 
 ## Note on this record
 
