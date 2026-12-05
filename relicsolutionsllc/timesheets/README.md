@@ -1,6 +1,6 @@
-# relicsolutionsllc/timesheets
+# Relic Solutions LLC Timesheets
 
-Timesheets — Relic Solutions LLC
+relicsolutionsllc/timesheets
 
 **Employee:** Venkata Swetha Siddi
 **Title:** Network Engineer — working on network AI/ML projects
