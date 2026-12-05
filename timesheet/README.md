@@ -8,7 +8,7 @@
 **Joined:** Wednesday, October 15, 2025
 **First Access:** October 15, 2025, 08:00 America/New_York
 **Standard Hours:** Monday–Friday, 08:00–16:00 America/New_York, 40 hours per week
-**Period Covered:** October 15, 2025 to December 7, 2026
+**Period Covered:** October 15, 2025 to December 4, 2026
 
 
 ## How Relic Solutions LLC can check this
@@ -21,15 +21,14 @@ GitHub commit history for this folder is the checkable record — Relic can see 
 
 ## Summary
 
-- **Remote Work:** October 15, 2025 to December 7, 2026
-  - 299 weekdays in the period, 297 worked days, 08:00–16:00, 2,376 hours
+- **Remote Work:** October 15, 2025 to December 4, 2026
+  - 298 weekdays in the period, 297 worked days, 08:00–16:00, 2,376 hours
   - June 4, 2026 (Thursday): travelling to India, 0 login, 0 hours worked
   - First week was partial: joined Wednesday, October 15, 2025 — 3 days, 24 hours
-  - December 7, 2026 (Monday): leave, 0 login, 0 hours worked
-- **Total in `timesheet.csv`:** 61 weeks, 297 worked days, 2,376 hours (June 4, 2026: travelling to India, 0 login, 0 hours; December 7, 2026: leave, 0 login, 0 hours)
+- **Total in `timesheet.csv`:** 60 weeks, 297 worked days, 2,376 hours (June 4, 2026: travelling to India, 0 login, 0 hours)
 
 ## Note on this record
 
 The weekly rows in `timesheet.csv` are the standard scheduled remote hours for this employment: Monday–Friday, 08:00–16:00 America/New_York, 40 hours per week, remote.
 
-December 7, 2026: leave, 0 login, 0 hours worked. Actual day-to-day login/logout going forward is recorded with `index.html`.
+Timesheets end December 4, 2026. Actual day-to-day login/logout going forward is recorded with `index.html`.

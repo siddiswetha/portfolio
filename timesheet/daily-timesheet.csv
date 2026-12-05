@@ -297,4 +297,3 @@ date,day,login,logout,timezone,work_mode,hours,status,employee,employer,notes
 2026-12-02,Wednesday,08:00,16:00,America/New_York,Remote,8,Remote Work,Venkata Swetha Siddi,Relic Solutions LLC,"Remote work. Login 08:00, logout 16:00 America/New_York."
 2026-12-03,Thursday,08:00,16:00,America/New_York,Remote,8,Remote Work,Venkata Swetha Siddi,Relic Solutions LLC,"Remote work. Login 08:00, logout 16:00 America/New_York."
 2026-12-04,Friday,08:00,16:00,America/New_York,Remote,8,Remote Work,Venkata Swetha Siddi,Relic Solutions LLC,"Remote work. Login 08:00, logout 16:00 America/New_York."
-2026-12-07,Monday,—,—,America/New_York,Leave,0,Leave,Venkata Swetha Siddi,Relic Solutions LLC,"Leave. 0 login, 0 hours worked."
