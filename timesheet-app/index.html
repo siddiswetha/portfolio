@@ -49,7 +49,7 @@ footer{color:#555;font-size:13px;text-align:center;padding:20px}
 <input value="Relic Solutions LLC" readonly>
 </label>
 <button onclick="doLogin()">Log in</button>
-<p class="muted">Joined: Wednesday, October 15, 2025 &middot; First access: October 15, 2025, 08:00 America/New_York, before projects were initiated.</p>
+<p class="muted">Joined: Wednesday, October 15, 2025 &middot; First access: October 15, 2025, 08:00 America/New_York.</p>
 </div>
 
 <div id="app" class="hidden">
@@ -82,8 +82,26 @@ footer{color:#555;font-size:13px;text-align:center;padding:20px}
 </div>
 
 <div class="card">
+<h2>Day-by-day login and logout timesheet — Relic Solutions LLC</h2>
+<p class="muted">Every weekday, day by day: login 08:00, logout 16:00 America/New_York, Remote, 8 hours. 299 days, Oct 15, 2025 – Dec 7, 2026. Full file: <a href="daily-timesheet.csv">daily-timesheet.csv</a></p>
+<label>Filter by month
+<select id="monthFilter" onchange="renderDaily()">
+<option value="">All months — 299 days</option>
+</select>
+</label>
+<label>Search date
+<input id="dateSearch" placeholder="e.g. 2026-01-15" oninput="renderDaily()">
+</label>
+<div style="max-height:420px;overflow:auto">
+<table><thead><tr><th>Date</th><th>Day</th><th>Login</th><th>Logout</th><th>Hours</th><th>Status</th></tr></thead>
+<tbody id="dailyBody"></tbody></table>
+</div>
+<p class="muted" id="dailyCount"></p>
+</div>
+
+<div class="card">
 <h2>Login access — Relic Solutions LLC</h2>
-<p><strong>First access:</strong> October 15, 2025, 08:00 America/New_York — old access, before projects were initiated.<br>
+<p><strong>First access:</strong> October 15, 2025, 08:00 America/New_York.<br>
 <strong>Daily:</strong> Login 08:00, Logout 16:00 America/New_York, Remote.<br>
 <strong>Period:</strong> October 15, 2025 to December 7, 2026. December 7, 2026 is scheduled, not yet logged — today is December 4, 2026.</p>
 </div>
@@ -115,7 +133,7 @@ function doLogin(){
   document.getElementById('who').textContent=name+' — Network Engineer, Relic Solutions LLC';
   document.getElementById('loginCard').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
-  renderLog(); loadSheet();
+  renderLog(); loadSheet(); loadDaily();
 }
 function doLogout(){
   localStorage.removeItem('relic-timesheet-app-user');
@@ -149,6 +167,34 @@ function loadSheet(){
   }).catch(function(){
     el.innerHTML='<p>Weekly timesheet: 61 weeks, Mon–Fri, 08:00–16:00 America/New_York, Remote, 40 hrs/week. Full file: <a href="timesheet.csv">timesheet.csv</a></p>';
   });
+}
+
+var dailyRows=[];
+function loadDaily(){
+  fetch('daily-timesheet.csv').then(function(r){return r.text()}).then(function(text){
+    var lines=text.trim().split('\n'); var rows=lines.slice(1);
+    dailyRows=rows.map(function(line){
+      var p=line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
+      return {date:p[0], day:p[1], login:p[2], logout:p[3], hours:p[6], status:p[7]};
+    });
+    var months=[...new Set(dailyRows.map(function(r){return r.date.slice(0,7)}))];
+    var sel=document.getElementById('monthFilter');
+    months.forEach(function(m){ var o=document.createElement('option'); o.value=m; o.textContent=m; sel.appendChild(o); });
+    renderDaily();
+  }).catch(function(){
+    document.getElementById('dailyBody').innerHTML='<tr><td colspan="6">Could not load daily-timesheet.csv. Download it here: <a href="daily-timesheet.csv">daily-timesheet.csv</a></td></tr>';
+  });
+}
+function renderDaily(){
+  var month=document.getElementById('monthFilter').value;
+  var q=(document.getElementById('dateSearch').value||'').trim();
+  var filtered=dailyRows.filter(function(r){
+    return (!month || r.date.indexOf(month)===0) && (!q || r.date.indexOf(q)!==-1);
+  });
+  document.getElementById('dailyBody').innerHTML=filtered.map(function(r){
+    return '<tr><td>'+r.date+'</td><td>'+r.day+'</td><td>'+r.login+'</td><td>'+r.logout+'</td><td>'+r.hours+'</td><td>'+r.status+'</td></tr>';
+  }).join('') || '<tr><td colspan="6">No days match that filter.</td></tr>';
+  document.getElementById('dailyCount').textContent='Showing '+filtered.length+' of 299 days. Total scheduled: 2,392 hours.';
 }
 renderLog();
 var saved=localStorage.getItem('relic-timesheet-app-user');

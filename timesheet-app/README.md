@@ -12,13 +12,12 @@ A professional timesheet and login app from Relic Solutions LLC.
 **Standard Hours:** Monday–Friday, 08:00–16:00 America/New_York, 40 hours per week
 **Period Covered:** October 15, 2025 to December 7, 2026
 
-This is the old access and first access, before the projects were initiated.
-The first GitHub project repos in this account were created from September 21, 2026 onward — almost a year after this first access on October 15, 2025.
 
 ## What is in this app
 
 - `index.html` — the full Timesheet App from Relic Solutions LLC. Login, live EST clock, Clock In / Clock Out, today's log, weekly timesheet, login history, and CSV export. All in one file, no server needed.
 - `timesheet.csv` — professional weekly timesheet, Monday–Friday, remote work, 08:00–16:00, 40 hours per week in full work weeks. 61 weeks, 299 weekdays, 2,392 scheduled hours.
+- `daily-timesheet.csv` — day-by-day login and logout timesheet: every weekday, login 08:00, logout 16:00 America/New_York, Remote, 8 hours. 299 days, October 15, 2025 to December 7, 2026.
 - `login-access.csv` — login access record: first access October 15, 2025, 08:00, daily login 08:00 / logout 16:00 America/New_York.
 
 ## How to use it
