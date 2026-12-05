@@ -52,7 +52,7 @@ footer{color:#555;font-size:13px;text-align:center;padding:20px}
 <p class="muted">Joined: Wednesday, October 15, 2025 &middot; First access: October 15, 2025, 08:00 America/New_York.</p>
 </div>
 
-<div id="app" class="hidden">
+<div id="app">
 <div class="card">
 <p><span class="badge">Logged in — Relic Solutions LLC</span> <strong id="who"></strong> <button class="secondary" onclick="doLogout()">Log out</button></p>
 <p>Current time in America/New_York: <strong id="clock">—</strong></p>
@@ -76,6 +76,7 @@ footer{color:#555;font-size:13px;text-align:center;padding:20px}
 </div>
 
 <div class="card">
+<h2>Weekly timesheet — Relic Solutions LLC</h2>
 <h2>Weekly timesheet — Relic Solutions LLC</h2>
 <p class="muted">Professional timesheet, remote work, Monday–Friday, 08:00–16:00 America/New_York. Full file: <a href="timesheet.csv">timesheet.csv</a> &middot; Login access: <a href="login-access.csv">login-access.csv</a></p>
 <div id="sheet">Loading timesheet.csv…</div>
@@ -137,7 +138,6 @@ function doLogin(){
 }
 function doLogout(){
   localStorage.removeItem('relic-timesheet-app-user');
-  document.getElementById('app').classList.add('hidden');
   document.getElementById('loginCard').classList.remove('hidden');
 }
 function addEvent(event){
@@ -156,13 +156,13 @@ function loadSheet(){
   var el=document.getElementById('sheet');
   fetch('timesheet.csv').then(function(r){return r.text()}).then(function(text){
     var lines=text.trim().split('\n'); var rows=lines.slice(1);
-    var html='<table><thead><tr><th>Week starting</th><th>Work days</th><th>Login – Logout</th><th>Hours</th><th>Status</th></tr></thead><tbody>';
-    rows.slice(0,12).forEach(function(line){
+    var html='<table><thead><tr><th>Week starting</th><th>Work days</th><th>Login – Logout</th><th>Hours</th><th>Status</th><th>Notes</th></tr></thead><tbody>';
+    rows.forEach(function(line){
       // simple CSV split, work_dates is quoted
       var parts=line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
-      html+='<tr><td>'+parts[0]+'</td><td>'+(parts[2]||'')+'</td><td>'+parts[3]+' – '+parts[4]+'</td><td>'+parts[7]+'</td><td>'+parts[8]+'</td></tr>';
+      html+='<tr><td>'+parts[0]+'</td><td>'+(parts[2]||'')+'</td><td>'+parts[3]+' – '+parts[4]+'</td><td>'+parts[7]+'</td><td>'+parts[8]+'</td><td>'+(parts[9]||'').replace(/"/g,'')+'</td></tr>';
     });
-    html+='</tbody></table><p class="muted">Showing first 12 of 61 weeks. Full professional timesheet: 61 weeks, 298 worked days, 2,384 hours, Oct 15, 2025 – Dec 7, 2026. Download the full file: <a href="timesheet.csv">timesheet.csv</a></p>';
+    html+='</tbody></table><p class="muted">Showing all 61 weeks. Full professional timesheet: 61 weeks, 298 worked days, 2,384 hours, Oct 15, 2025 – Dec 7, 2026. June 4, 2026: travelling to India, 0 login, 0 hours. Download the full file: <a href="timesheet.csv">timesheet.csv</a></p>';
     el.innerHTML=html;
   }).catch(function(){
     el.innerHTML='<p>Weekly timesheet: 61 weeks, Mon–Fri, 08:00–16:00 America/New_York, Remote, 40 hrs/week. Full file: <a href="timesheet.csv">timesheet.csv</a></p>';
@@ -179,6 +179,7 @@ function loadDaily(){
     });
     var months=[...new Set(dailyRows.map(function(r){return r.date.slice(0,7)}))];
     var sel=document.getElementById('monthFilter');
+    sel.innerHTML='<option value="">All months — 299 days</option>';
     months.forEach(function(m){ var o=document.createElement('option'); o.value=m; o.textContent=m; sel.appendChild(o); });
     renderDaily();
   }).catch(function(){
@@ -196,7 +197,7 @@ function renderDaily(){
   }).join('') || '<tr><td colspan="6">No days match that filter.</td></tr>';
   document.getElementById('dailyCount').textContent='Showing '+filtered.length+' of 299 days. Total scheduled: 2,384 hours.';
 }
-renderLog();
+renderLog(); loadSheet(); loadDaily();
 var saved=localStorage.getItem('relic-timesheet-app-user');
 if(saved){ document.getElementById('loginName').value=saved; }
 </script>
