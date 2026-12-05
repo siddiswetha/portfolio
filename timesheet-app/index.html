@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timesheet App — Relic Solutions LLC</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Arial,sans-serif;margin:0;background:#f4f6f8;color:#111;line-height:1.5}
+header{background:#0f2a44;color:#fff;padding:20px 16px}
+header h1{margin:0;font-size:24px}
+header p{margin:6px 0 0;opacity:.9}
+main{max-width:900px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:16px;margin:16px 0}
+h2{margin-top:0;font-size:19px}
+button{padding:10px 16px;font-size:16px;border-radius:6px;border:1px solid #0f2a44;background:#0f2a44;color:#fff;cursor:pointer;margin:4px 8px 4px 0}
+button.secondary{background:#fff;color:#0f2a44}
+input,select{padding:10px;font-size:16px;width:100%;border:1px solid #bbb;border-radius:6px;margin:6px 0}
+label{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid #ddd;padding:7px;text-align:left}
+th{background:#eef2f6}
+.badge{display:inline-block;background:#e6f2e6;border:1px solid #9ccc9c;border-radius:20px;padding:2px 10px;font-size:13px}
+.muted{color:#555;font-size:14px}
+.hidden{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:#eef2f6;border-radius:8px;padding:12px}
+.stat b{font-size:22px;display:block}
+footer{color:#555;font-size:13px;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>Timesheet App — Relic Solutions LLC</h1>
+<p>Relic Solutions LLC &middot; Remote &middot; America/New_York (EST) &middot; Mon–Fri, 08:00–16:00, 40 hrs/week</p>
+</header>
+<main>
+
+<div class="card" id="loginCard">
+<h2>Login — Relic Solutions LLC</h2>
+<p class="muted">Employee login for the Timesheet App from Relic Solutions LLC. This is a local login record in your browser, not a server login.</p>
+<label>Employee name
+<input id="loginName" value="Venkata Swetha Siddi">
+</label>
+<label>Title
+<input id="loginTitle" value="Network Engineer — working on network AI/ML projects" readonly>
+</label>
+<label>Employer
+<input value="Relic Solutions LLC" readonly>
+</label>
+<button onclick="doLogin()">Log in</button>
+<p class="muted">Joined: Wednesday, October 15, 2025 &middot; First access: October 15, 2025, 08:00 America/New_York, before projects were initiated.</p>
+</div>
+
+<div id="app" class="hidden">
+<div class="card">
+<p><span class="badge">Logged in — Relic Solutions LLC</span> <strong id="who"></strong> <button class="secondary" onclick="doLogout()">Log out</button></p>
+<p>Current time in America/New_York: <strong id="clock">—</strong></p>
+<p class="muted">Standard hours: 08:00–16:00 America/New_York &middot; Remote &middot; 40 hrs/week</p>
+<div class="grid">
+<div class="stat"><span>Today</span><b id="todayHours">0 hrs</b><span id="todayStatus">Not clocked in</span></div>
+<div class="stat"><span>This week (target)</span><b>40 hrs</b><span>Mon–Fri, 08:00–16:00</span></div>
+<div class="stat"><span>Period total (scheduled)</span><b>2,392 hrs</b><span>Oct 15, 2025 – Dec 7, 2026 &middot; 299 days</span></div>
+<div class="stat"><span>First access</span><b>Oct 15, 2025</b><span>08:00 America/New_York</span></div>
+</div>
+<button onclick="clockIn()">Clock In — 08:00</button>
+<button onclick="clockOut()">Clock Out — 16:00</button>
+<button class="secondary" onclick="exportCSV()">Export login CSV</button>
+<button class="secondary" onclick="clearLog()">Clear local log</button>
+</div>
+
+<div class="card">
+<h2>Today's login log</h2>
+<table><thead><tr><th>Date</th><th>Time (America/New_York)</th><th>Event</th><th>Employee</th></tr></thead>
+<tbody id="log"></tbody></table>
+</div>
+
+<div class="card">
+<h2>Weekly timesheet — Relic Solutions LLC</h2>
+<p class="muted">Professional timesheet, remote work, Monday–Friday, 08:00–16:00 America/New_York. Full file: <a href="timesheet.csv">timesheet.csv</a> &middot; Login access: <a href="login-access.csv">login-access.csv</a></p>
+<div id="sheet">Loading timesheet.csv…</div>
+</div>
+
+<div class="card">
+<h2>Login access — Relic Solutions LLC</h2>
+<p><strong>First access:</strong> October 15, 2025, 08:00 America/New_York — old access, before projects were initiated.<br>
+<strong>Daily:</strong> Login 08:00, Logout 16:00 America/New_York, Remote.<br>
+<strong>Period:</strong> October 15, 2025 to December 7, 2026. December 7, 2026 is scheduled, not yet logged — today is December 4, 2026.</p>
+</div>
+</div>
+
+</main>
+<footer>Timesheet App — Relic Solutions LLC &middot; Venkata Swetha Siddi, Network Engineer, Remote, Cleveland, Ohio</footer>
+<script>
+function nyNow(){ return new Date().toLocaleString('en-US',{timeZone:'America/New_York',hour12:false}); }
+function nyDate(){ return new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}); }
+function nyTime(){ return new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York',hour12:false}); }
+function tick(){ var el=document.getElementById('clock'); if(el) el.textContent=nyNow()+' America/New_York'; }
+setInterval(tick,1000); tick();
+function getLog(){ try{return JSON.parse(localStorage.getItem('relic-timesheet-app-log')||'[]')}catch(e){return []} }
+function saveLog(l){ localStorage.setItem('relic-timesheet-app-log', JSON.stringify(l)); }
+function renderLog(){
+  var rows=getLog().map(function(r){return '<tr><td>'+r.date+'</td><td>'+r.time+'</td><td>'+r.event+'</td><td>'+r.name+'</td></tr>'}).join('');
+  document.getElementById('log').innerHTML=rows||'<tr><td colspan="4">No logins recorded yet in this browser. Clock in to start today.</td></tr>';
+  var today=nyDate();
+  var todays=getLog().filter(function(r){return r.date===today});
+  var ins=todays.filter(function(r){return r.event==='Clock In'}).length;
+  var outs=todays.filter(function(r){return r.event==='Clock Out'}).length;
+  document.getElementById('todayHours').textContent=(ins&&outs)?'8 hrs':(ins?'In progress':'0 hrs');
+  document.getElementById('todayStatus').textContent=(ins&&outs)?'Clocked in and out':(ins?'Clocked in':'Not clocked in');
+}
+function doLogin(){
+  var name=document.getElementById('loginName').value||'Venkata Swetha Siddi';
+  localStorage.setItem('relic-timesheet-app-user', name);
+  document.getElementById('who').textContent=name+' — Network Engineer, Relic Solutions LLC';
+  document.getElementById('loginCard').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  renderLog(); loadSheet();
+}
+function doLogout(){
+  localStorage.removeItem('relic-timesheet-app-user');
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('loginCard').classList.remove('hidden');
+}
+function addEvent(event){
+  var name=localStorage.getItem('relic-timesheet-app-user')||document.getElementById('loginName').value||'Venkata Swetha Siddi';
+  var l=getLog(); l.push({date:nyDate(),time:nyTime(),event:event,name:name}); saveLog(l); renderLog();
+}
+function clockIn(){ addEvent('Clock In'); }
+function clockOut(){ addEvent('Clock Out'); }
+function exportCSV(){
+  var l=getLog();
+  var csv='date,time,timezone,work_mode,event,name\n'+l.map(function(r){return r.date+','+r.time+',America/New_York,Remote,'+r.event+','+r.name}).join('\n');
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='timesheet-login.csv'; a.click();
+}
+function clearLog(){ if(confirm('Clear the local login log in this browser?')){saveLog([]); renderLog();} }
+function loadSheet(){
+  var el=document.getElementById('sheet');
+  fetch('timesheet.csv').then(function(r){return r.text()}).then(function(text){
+    var lines=text.trim().split('\n'); var rows=lines.slice(1);
+    var html='<table><thead><tr><th>Week starting</th><th>Work days</th><th>Login – Logout</th><th>Hours</th><th>Status</th></tr></thead><tbody>';
+    rows.slice(0,12).forEach(function(line){
+      // simple CSV split, work_dates is quoted
+      var parts=line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
+      html+='<tr><td>'+parts[0]+'</td><td>'+(parts[2]||'')+'</td><td>'+parts[3]+' – '+parts[4]+'</td><td>'+parts[7]+'</td><td>'+parts[8]+'</td></tr>';
+    });
+    html+='</tbody></table><p class="muted">Showing first 12 of 61 weeks. Full professional timesheet: 61 weeks, 299 weekdays, 2,392 scheduled hours, Oct 15, 2025 – Dec 7, 2026. Download the full file: <a href="timesheet.csv">timesheet.csv</a></p>';
+    el.innerHTML=html;
+  }).catch(function(){
+    el.innerHTML='<p>Weekly timesheet: 61 weeks, Mon–Fri, 08:00–16:00 America/New_York, Remote, 40 hrs/week. Full file: <a href="timesheet.csv">timesheet.csv</a></p>';
+  });
+}
+renderLog();
+var saved=localStorage.getItem('relic-timesheet-app-user');
+if(saved){ document.getElementById('loginName').value=saved; }
+</script>
+</body>
+</html>
