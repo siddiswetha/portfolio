@@ -1,7 +1,8 @@
 # Venkata Swetha Siddi
 
-AI/ML Engineer — Cleveland, Ohio
+Network Engineer — Cleveland, Ohio
 Relic Solutions LLC
+Working on network AI/ML projects
 
 ## Main Projects from Relic Solutions LLC
 
@@ -82,4 +83,4 @@ LoRA fine-tuning of distilgpt2 on IT-support Q&A with before/after evaluation.
 Data Science Specialist portfolio: statistical analysis rebuilt into an executive PowerPoint deck, with a documented before/after slide review.
 
 ### [portfolio](https://github.com/siddiswetha/portfolio) — Task from Relic Solutions LLC
-Personal portfolio of Venkata Swetha Siddi, AI/ML Engineer.
+Personal portfolio of Venkata Swetha Siddi, Network Engineer.
