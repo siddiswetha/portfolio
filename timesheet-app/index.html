@@ -60,7 +60,7 @@ footer{color:#555;font-size:13px;text-align:center;padding:20px}
 <div class="grid">
 <div class="stat"><span>Today</span><b id="todayHours">0 hrs</b><span id="todayStatus">Not clocked in</span></div>
 <div class="stat"><span>This week (target)</span><b>40 hrs</b><span>Mon–Fri, 08:00–16:00</span></div>
-<div class="stat"><span>Period total (scheduled)</span><b>2,384 hrs</b><span>Oct 15, 2025 – Dec 7, 2026 &middot; 298 worked days</span></div>
+<div class="stat"><span>Period total (scheduled)</span><b>2,376 hrs</b><span>Oct 15, 2025 – Dec 7, 2026 &middot; 297 worked days</span></div>
 <div class="stat"><span>First access</span><b>Oct 15, 2025</b><span>08:00 America/New_York</span></div>
 </div>
 <button onclick="clockIn()">Clock In — 08:00</button>
@@ -83,7 +83,7 @@ footer{color:#555;font-size:13px;text-align:center;padding:20px}
 
 <div class="card">
 <h2>Day-by-day login and logout timesheet — Relic Solutions LLC</h2>
-<p class="muted">Every weekday, day by day: login 08:00, logout 16:00 America/New_York, Remote, 8 hours. 299 weekdays in the period, 298 worked days, Oct 15, 2025 – Dec 7, 2026. June 4, 2026: travelling to India, 0 login, 0 hours. Full file: <a href="daily-timesheet.csv">daily-timesheet.csv</a></p>
+<p class="muted">Every weekday, day by day: login 08:00, logout 16:00 America/New_York, Remote, 8 hours. 299 weekdays in the period, 297 worked days, Oct 15, 2025 – Dec 7, 2026. June 4, 2026: travelling to India, 0 login, 0 hours. December 7, 2026: leave, 0 login, 0 hours. Full file: <a href="daily-timesheet.csv">daily-timesheet.csv</a></p>
 <label>Filter by month
 <select id="monthFilter" onchange="renderDaily()">
 <option value="">All months — 299 days</option>
@@ -103,7 +103,7 @@ footer{color:#555;font-size:13px;text-align:center;padding:20px}
 <h2>Login access — Relic Solutions LLC</h2>
 <p><strong>First access:</strong> October 15, 2025, 08:00 America/New_York.<br>
 <strong>Daily:</strong> Login 08:00, Logout 16:00 America/New_York, Remote.<br>
-<strong>Period:</strong> October 15, 2025 to December 7, 2026. December 7, 2026 is scheduled, not yet logged — today is December 4, 2026.</p>
+<strong>Period:</strong> October 15, 2025 to December 7, 2026. December 7, 2026: leave, 0 login, 0 hours worked.</p>
 </div>
 </div>
 
@@ -161,7 +161,7 @@ function loadSheet(){
       var parts=line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
       html+='<tr><td>'+parts[0]+'</td><td>'+(parts[2]||'')+'</td><td>'+parts[3]+' – '+parts[4]+'</td><td>'+parts[7]+'</td><td>'+parts[8]+'</td><td>'+(parts[9]||'').replace(/"/g,'')+'</td></tr>';
     });
-    html+='</tbody></table><p class="muted">Showing all 61 weeks. Full professional timesheet: 61 weeks, 298 worked days, 2,384 hours, Oct 15, 2025 – Dec 7, 2026. June 4, 2026: travelling to India, 0 login, 0 hours. Download the full file: <a href="timesheet.csv">timesheet.csv</a></p>';
+    html+='</tbody></table><p class="muted">Showing all 61 weeks. Full professional timesheet: 61 weeks, 297 worked days, 2,376 hours, Oct 15, 2025 – Dec 7, 2026. June 4, 2026: travelling to India, 0 login, 0 hours. December 7, 2026: leave, 0 login, 0 hours. Download the full file: <a href="timesheet.csv">timesheet.csv</a></p>';
     el.innerHTML=html;
   }).catch(function(){
     el.innerHTML='<p>Weekly timesheet: 61 weeks, Mon–Fri, 08:00–16:00 America/New_York, Remote, 40 hrs/week. Full file: <a href="timesheet.csv">timesheet.csv</a></p>';
@@ -194,7 +194,7 @@ function renderDaily(){
   document.getElementById('dailyBody').innerHTML=filtered.map(function(r){
     return '<tr><td>'+r.date+'</td><td>'+r.day+'</td><td>'+r.login+'</td><td>'+r.logout+'</td><td>'+r.hours+'</td><td>'+r.status+'</td></tr>';
   }).join('') || '<tr><td colspan="6">No days match that filter.</td></tr>';
-  document.getElementById('dailyCount').textContent='Showing '+filtered.length+' of 299 days. Total scheduled: 2,384 hours.';
+  document.getElementById('dailyCount').textContent='Showing '+filtered.length+' of 299 days. Total scheduled: 2,376 hours.';
 }
 renderLog(); loadSheet(); loadDaily();
 var saved=localStorage.getItem('relic-timesheet-app-user');

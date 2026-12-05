@@ -59,4 +59,4 @@ week_start,week_end,work_dates,login,logout,timezone,work_mode,hours,status,note
 2026-11-16,2026-11-20,"2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20",08:00,16:00,America/New_York,Remote,40,Remote Work,"Remote work. Login 08:00, logout 16:00 America/New_York."
 2026-11-23,2026-11-27,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27",08:00,16:00,America/New_York,Remote,40,Remote Work,"Remote work. Login 08:00, logout 16:00 America/New_York."
 2026-11-30,2026-12-04,"2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04",08:00,16:00,America/New_York,Remote,40,Remote Work,"Remote work. Login 08:00, logout 16:00 America/New_York."
-2026-12-07,2026-12-11,2026-12-07,08:00,16:00,America/New_York,Remote,8,Remote Work - Scheduled,"Scheduled return / work day Dec 7, 2026. Not yet logged - today is Dec 4, 2026."
+2026-12-07,2026-12-11,"",—,—,America/New_York,Leave,0,Leave,"December 7, 2026: leave, 0 login, 0 hours worked."
