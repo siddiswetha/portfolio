@@ -1,0 +1,8 @@
+date,time,timezone,work_mode,event,notes
+2025-10-15,08:00,America/New_York,Remote,First access - Login,Joined Relic Solutions LLC.
+2025-10-15,16:00,America/New_York,Remote,Logout,First work day ends. Remote work.
+2025-10-16,08:00,America/New_York,Remote,Login,Remote work.
+2025-10-16,16:00,America/New_York,Remote,Logout,Remote work.
+2026-12-04,16:00,America/New_York,Remote,Logout,Remote work. Last logged day before Dec 7, 2026.
+2026-12-07,08:00,America/New_York,Remote,Scheduled - Login,Return / work day Monday December 7, 2026. Scheduled, not yet logged - today is December 4, 2026.
+2026-12-07,16:00,America/New_York,Remote,Scheduled - Logout,Scheduled, not yet logged.
