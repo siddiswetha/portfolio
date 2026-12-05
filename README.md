@@ -3,6 +3,14 @@
 AI/ML Engineer — Cleveland, Ohio
 Relic Solutions LLC
 
+## Main Projects from Relic Solutions LLC
+
+### [network-incident-analytics](https://github.com/siddiswetha/network-incident-analytics) — Project from Relic Solutions LLC
+Network Incident Analysis: network log analysis + Streamlit dashboard detecting incident patterns in synthetic syslog data. Simulates the enterprise workflow end to end — generates 24 hours of synthetic syslog for 8 switches/routers, then parses logs, detects a flapping interface, an authentication failure burst, and latency spikes, and visualizes them in a dashboard with KPIs, an incident table, and charts.
+
+### [firewall-audit-agent](https://github.com/siddiswetha/firewall-audit-agent) — Project from Relic Solutions LLC
+Firewall Audit Agent: a LangGraph agent auditing firewall / ACL rules against NIST guidance via Chroma embeddings, with a LoRA rule-risk classifier and human approval gate. Audits 60 synthetic firewall rules against 13 guidance docs, and proposes least-privilege fixes only as draft proposals — nothing is approved or applied without explicit human approval.
+
 ## Headline Projects
 
 ### [ai-ml-capstone](https://github.com/siddiswetha/ai-ml-capstone) — Project from Relic Solutions LLC
@@ -25,9 +33,6 @@ Agentic Finance reconciliation assistant for finance close work: matches ledger 
 
 ### [finance-ai-telemetry-roi-dashboard](https://github.com/siddiswetha/finance-ai-telemetry-roi-dashboard) — Project from Relic Solutions LLC
 Finance AI telemetry and ROI dashboard: Python and SQL reporting of AI usage, cost per run, engagement, and ROI, with SQL queries and a leadership dashboard.
-
-### [firewall-audit-agent](https://github.com/siddiswetha/firewall-audit-agent) — Project from Relic Solutions LLC
-LangGraph agent auditing firewall/ACL rules against NIST guidance via Chroma embeddings, with a LoRA rule-risk classifier and human approval gate.
 
 ### [clinical-genomic-risk-predictor](https://github.com/siddiswetha/clinical-genomic-risk-predictor) — Project from Relic Solutions LLC
 Clinical + genomic disease-risk prediction from synthetic data (research prototype only; not for clinical use).
@@ -63,9 +68,6 @@ ML churn classifier on synthetic telecom data — logistic regression vs random 
 
 ### [doc-extraction-pipeline](https://github.com/siddiswetha/doc-extraction-pipeline) — Task from Relic Solutions LLC
 Document extraction pipeline: LLM-powered structured extraction from invoices/resumes with pydantic validation and a regex fallback.
-
-### [network-incident-analytics](https://github.com/siddiswetha/network-incident-analytics) — Task from Relic Solutions LLC
-Network log analysis + Streamlit dashboard detecting incident patterns in synthetic syslog data.
 
 ### [rest-api-integration-demo](https://github.com/siddiswetha/rest-api-integration-demo) — Task from Relic Solutions LLC
 Clean Python REST API client demo: retries, pagination, error handling, JSON-to-CSV, unit tests.
