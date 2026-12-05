@@ -5,5 +5,4 @@ date,time,timezone,work_mode,event,notes
 2025-10-16,16:00,America/New_York,Remote,Logout,Remote work.
 2026-06-04,—,America/New_York,Travelling to India,No login,"Travelling to India. 0 login, 0 hours worked."
 2026-12-04,16:00,America/New_York,Remote,Logout,Remote work. Last logged day before Dec 7, 2026.
-2026-12-07,08:00,America/New_York,Remote,Scheduled - Login,Return / work day Monday December 7, 2026. Scheduled, not yet logged - today is December 4, 2026.
-2026-12-07,16:00,America/New_York,Remote,Scheduled - Logout,Scheduled, not yet logged.
+2026-12-07,—,America/New_York,Leave,No login,"Leave. 0 login, 0 hours worked."
