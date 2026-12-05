@@ -4,5 +4,4 @@ date,time,timezone,work_mode,event,notes
 2025-10-16,08:00,America/New_York,Remote,Login,Remote work.
 2025-10-16,16:00,America/New_York,Remote,Logout,Remote work.
 2026-06-04,—,America/New_York,Travelling to India,No login,"Travelling to India. 0 login, 0 hours worked."
-2026-12-04,16:00,America/New_York,Remote,Logout,Remote work. Last logged day before Dec 7, 2026.
-2026-12-07,—,America/New_York,Leave,No login,"Leave. 0 login, 0 hours worked."
+2026-12-04,16:00,America/New_York,Remote,Logout,Remote work. Last logged day, December 4, 2026.
