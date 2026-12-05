@@ -10,8 +10,6 @@
 **Standard Hours:** Monday–Friday, 08:00–16:00 America/New_York, 40 hours per week
 **Period Covered:** October 15, 2025 to December 7, 2026
 
-This is the old access and first access, before the projects were initiated.
-The first GitHub project repos in this account were created from September 21, 2026 onward — almost a year after this first access on October 15, 2025.
 
 ## How Relic Solutions LLC can check this
 
